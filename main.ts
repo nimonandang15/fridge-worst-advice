@@ -16,6 +16,11 @@ const text =
 if (text.length !== 129) {
   throw new Error(`Expected the 129-character advice, got ${text.length}`);
 }
+if (Buffer.byteLength(text, "utf8") !== 129) {
+  throw new Error(
+    `Expected the advice to be 129 bytes, got ${Buffer.byteLength(text, "utf8")}`,
+  );
+}
 if (text.length < 1 || text.length > 280) {
   throw new Error(`Expected 1-280 characters, got ${text.length}`);
 }
